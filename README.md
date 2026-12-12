@@ -4,7 +4,7 @@
 
 First light in Pine Hollow. A little kid, a paper dog and enough fresh snow to wake the whole town.
 
-**[Play Paper Snow locally](./index.html)** · [GitHub Pages destination](https://starknightt.github.io/paper-snow/) (not this build yet)
+**[Play Paper Snow](https://k2s1.github.io/paper-snow/)** · [Offline game file](./index.html)
 
 **35,121 bytes** for the entire game. Open `index.html` in a current browser with WebGL 2 and `DecompressionStream`. It works offline, with no install, CDN or asset requests. The thumbnail, source and reference photos are separate and never load during play.
 
