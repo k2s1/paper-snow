@@ -1,0 +1,2 @@
+include: [index.html]
+exclude: [src, refs, build.mjs, package.json, package-lock.json, notes.md, README.md, thumbnail.png]

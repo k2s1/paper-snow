@@ -1,0 +1,11 @@
+{
+  "name": "paper-snow",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@gfx/zopfli": "1.0.15",
+    "terser": "5.51.4"
+  }
+}

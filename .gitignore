@@ -1,0 +1,4 @@
+.work/
+.world-check/
+node_modules/
+.DS_Store

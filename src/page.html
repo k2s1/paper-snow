@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bbcde5">
+<meta name="description" content="A little town of folded paper. A first snow. A friend to build before sunrise.">
+<link rel="icon" href="data:,">
+<title>Paper Snow</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#cdd8ec;overscroll-behavior:none;user-select:none;-webkit-user-select:none;color:#293a51;font:600 15px system-ui,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;position:fixed;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+main{position:fixed;inset:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));pointer-events:none}
+button{color:inherit;border:none;cursor:pointer;font:inherit;pointer-events:auto;touch-action:none}
+button:active{scale:.96;translate:0 2px}
+.paper{background:#fff7e5;color:#303f53;border-radius:6px 10px 7px 12px;box-shadow:0 3px #dfd3bd,0 6px 13px #3038522a}
+header{display:inline-flex;align-items:center;gap:11px;padding:9px 18px 9px 12px;transform:rotate(-1.2deg)}
+strong{font:bold 20px Georgia,serif;letter-spacing:-.5px}
+small{display:block;margin-top:2px;font-size:12px;color:#606377}
+#arrow{display:none;color:#cb4033;font-size:24px}
+#sound{position:absolute;right:0;top:0;border-radius:52% 49% 45% 51%;width:44px;height:44px}
+#sound svg{display:block;margin:auto}
+#sound[aria-pressed=true]:after{content:"";width:27px;height:3px;background:#c54339;position:absolute;top:20px;left:9px;transform:rotate(44deg);box-shadow:0 0 0 1px #fff7e5}
+footer{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:24px;white-space:nowrap}
+footer span{font-size:14px;text-shadow:0 1px 4px #fff,0 1px #fff}
+kbd{font:bold 13px system-ui;padding:4px 6px;background:#fffaed;color:#263b51;box-shadow:0 2px #8c8f9c;border-radius:5px;margin-right:5px}
+#act,#stay{background:#ce4234;color:#fff8e4;border-radius:9px 13px 8px 12px;box-shadow:0 3px #902f32,0 6px 13px #30385235;padding:13px 19px}
+#act{min-width:155px;transform:rotate(-1deg)}#act kbd{color:#a62a24;box-shadow:0 2px #a03528}
+#notice{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:8px 16px;white-space:nowrap}
+#notice:empty,#pad,#toss,.ending>:not(section){display:none}
+#pad{width:118px;height:118px;border-radius:50%;border:2px solid #fff9eddf;background:#41598736;position:absolute;bottom:10px;left:0;box-shadow:inset 0 2px 9px #283b5f26;pointer-events:auto}
+#pad div{background:#fff8eae6;width:54px;height:54px;position:absolute;top:30px;left:30px;border-radius:50%;box-shadow:0 4px 6px #24365440}
+section{position:absolute;bottom:1%;left:50%;transform:translateX(-50%) rotate(-1deg);padding:14px 18px;text-align:center;width:min(451px,100%);animation:arrive 1.2s ease-out}
+section b{display:block;font:italic bold clamp(20px,4vw,26px) Georgia,serif;margin-bottom:10px}
+#again{padding:12px;background:none}button:hover{filter:brightness(1.05)}
+@keyframes arrive{from{opacity:0;bottom:-4%}}
+@media(pointer:coarse),(max-width:780px){
+main{inset:max(15px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{gap:6px;padding:7px 11px 7px 8px;max-width:calc(100% - 56px)}header svg{width:35px}strong{font-size:18px}
+footer{left:auto;right:1%;bottom:25px;transform:none}
+footer span,#act kbd{display:none}#act{min-width:109px;padding:18px 13px}
+#toss{position:absolute;right:2%;bottom:103px;padding:14px 15px;transform:rotate(2deg)}
+main:not(.ending) :is(#pad,#toss){display:block}
+#notice{bottom:28%;font-size:13px}
+}
+@media(max-height:490px){main{bottom:8px}header{padding-block:4px}#pad{scale:.78;transform-origin:bottom left}#notice{bottom:19%}section{padding:8px;width:96%}section b{display:inline;font-size:21px;margin-right:10px}}
+</style>
+<body>
+<canvas aria-label="Paper Snow, a winter town made of paper"></canvas>
+<main>
+<header class="paper" role="status">
+<svg width="43" height="49" viewBox="0 0 44 50" aria-hidden="true">
+<path fill="#d2dfec" d="M1 47l5-4 6-1-1-9 5-8-1-8 4-5 10 1 5 7-4 7 3 6 1 9 7 5z"/>
+<path fill="#fff" d="M11 44L8 39l4-8 4-3-3-7 3-7 12 1 4 8-5 5 5 6 1 8-10 3"/>
+<path stroke="#493f44" stroke-width="2" fill="none" d="M13 34L3 27m3 2l1-6m24 10l10-10m-6 6l7-1"/>
+<path fill="#233953" d="M13 16L9 13l6-2 1-10 13 2-1 10 5 3-1 2zM17 20h2v2h-2zm8 1h2v2h-2zm-5 12h3v3h-3zm0 6h3v3h-3z"/>
+<path fill="#de4533" d="M15 9l14 2v3l-14-2zm-1 17l16 1 1 4-5-1 3 10-4 1-2-11-10-1z"/>
+<path fill="#f3862f" d="M22 22L9 24l13 1"/>
+</svg>
+<div><strong id="goal"></strong><small id="hint"></small></div><div id="arrow">↑</div>
+</header>
+<button id="sound" class="paper" aria-label="Mute sound" aria-pressed="false" title="Sound (M)"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4L21 2v14c0 4-8 6-8 1 0-2 2-4 6-3V7l-9 2v9c0 4-8 6-8 1 0-2 2-4 6-3V4z"/></svg></button>
+<footer>
+<span><kbd>W A S D</kbd> Walk</span><span><kbd>Drag</kbd> Look</span>
+<button id="act"><kbd>E</kbd> <b>Roll snow</b></button>
+<span><kbd>Click</kbd> Throw</span>
+</footer>
+<div id="pad" aria-label="Walk"><div></div></div>
+<button id="toss" class="paper">Throw</button>
+<div id="notice" class="paper" role="status"></div>
+<section class="paper" hidden>
+<b>Good morning, Pine Hollow.</b>
+<button id="stay">Stay awhile</button>
+<button id="again">Play again</button>
+</section>
+</main>
+<!--game-->
+</body></html>
